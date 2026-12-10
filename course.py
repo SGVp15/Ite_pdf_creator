@@ -27,3 +27,12 @@ class Course:
             pass
         if self.abr is None or len(self.templates) == 0:
             raise ValueError
+
+    def __str__(self):
+        return (
+            f'{self.abr} | '
+            f'{self.name_rus} | '
+            f'{self.name_eng} | '
+            f'{self.hour} ч. | '
+            f'Шаблоны: {", ".join(self.templates)}'
+        )
