@@ -29,7 +29,17 @@ class Contact:
 
         # Основные данные
         self.certificate_number = data[0]
-        self.date_start = pendulum.instance(data[2])
+        data[2] = '04.10.2026'
+        if isinstance(self.data[2], str):
+            self.date_start = pendulum.instance(pendulum.from_format(data[2], 'DD.MM.YYYY'))
+        else:
+            self.date_start = pendulum.instance(data[2])
+
+        if isinstance(self.data[3], str):
+            self.date_stop = pendulum.instance(pendulum.from_format(data[3], 'DD.MM.YYYY'))
+        else:
+            self.date_stop = pendulum.instance(data[3])
+
         self.date_stop = pendulum.instance(data[3])
         self.abr_course = data[4]
 
