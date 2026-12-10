@@ -44,10 +44,9 @@ class Contact:
 
         self.date_start_raw = self.data[2]
         self.date_stop_raw = self.data[3]
-
         self.abr_course = self.data[4]
-        self.templates_raw = self.data[6]
 
+        self.templates_raw = self.data[6]
         self.name_rus = self.data[7]
         self.name_eng = self.data[8]
         self.email = self.data[9]
