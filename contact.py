@@ -40,7 +40,6 @@ class Contact:
         else:
             self.date_stop = pendulum.instance(data[3])
 
-        self.date_stop = pendulum.instance(data[3])
         self.abr_course = data[4]
 
         self.name_rus = data[7]
