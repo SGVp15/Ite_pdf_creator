@@ -31,12 +31,12 @@ class Contact:
         self.certificate_number = data[0]
 
         if isinstance(self.data[2], str):
-            self.date_start = pendulum.instance(pendulum.from_format(data[2], 'DD.MM.YYYY'))
+            self.date_start = pendulum.instance(pendulum.from_format(data[2], 'D.M.YYYY'))
         else:
             self.date_start = pendulum.instance(data[2])
 
         if isinstance(self.data[3], str):
-            self.date_stop = pendulum.instance(pendulum.from_format(data[3], 'DD.MM.YYYY'))
+            self.date_stop = pendulum.instance(pendulum.from_format(data[3], 'D.M.YYYY'))
         else:
             self.date_stop = pendulum.instance(data[3])
 
