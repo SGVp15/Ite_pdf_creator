@@ -238,3 +238,7 @@ class Contact:
             return NotImplemented
 
         return self._comparison_data == other._comparison_data
+
+    @property
+    def __hash__(self):
+        return hash(self._comparison_data)
