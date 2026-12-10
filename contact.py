@@ -30,15 +30,8 @@ class Contact:
         # Основные данные
         self.certificate_number = data[0]
 
-        if isinstance(self.data[2], str):
-            self.date_start = pendulum.instance(pendulum.from_format(data[2], 'D.M.YYYY'))
-        else:
-            self.date_start = pendulum.instance(data[2])
-
-        if isinstance(self.data[3], str):
-            self.date_stop = pendulum.instance(pendulum.from_format(data[3], 'D.M.YYYY'))
-        else:
-            self.date_stop = pendulum.instance(data[3])
+        self.date_start = self._parse_date(data[2])
+        self.date_stop = self._parse_date(data[3])
 
         self.abr_course = data[4]
 
@@ -95,6 +88,13 @@ class Contact:
         )
 
         self.set_templates(self.docx_list_files_name_templates)
+
+    @staticmethod
+    def _parse_date(value) -> pendulum.DateTime:
+        if isinstance(value, str):
+            return pendulum.from_format(value, 'D.M.YYYY')
+
+        return pendulum.instance(value)
 
     def _validate_data(self):
         """Проверка обязательных полей контакта."""
@@ -218,25 +218,23 @@ class Contact:
             f'{self.name_rus}'
         )
 
+    @property
+    def _comparison_data(self):
+        return (
+            self.certificate_number,
+            self.name_rus,
+            self.name_eng,
+            self.email,
+            self.gender,
+            self.date_start,
+            self.date_stop,
+            self.docx_list_files_name_templates,
+            self.course.name_rus,
+            self.course.templates,
+        )
+
     def __eq__(self, other):
         if not isinstance(other, Contact):
             return NotImplemented
 
-        if not self.files_out_docx or not other.files_out_docx:
-            return False
-
-        if self.files_out_docx != other.files_out_docx:
-            return False
-
-        return (
-                self.certificate_number == other.certificate_number
-                and self.name_rus == other.name_rus
-                and self.name_eng == other.name_eng
-                and self.email == other.email
-                and self.gender == other.gender
-                and self.date_start == other.date_start
-                and self.date_stop == other.date_stop
-                and self.docx_list_files_name_templates == other.docx_list_files_name_templates
-                and self.course.name_rus == other.course.name_rus
-                and self.course.templates == other.course.templates
-        )
+        return self._comparison_data == other._comparison_data
